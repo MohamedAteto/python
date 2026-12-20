@@ -398,3 +398,50 @@ from scipy.signal import wiener
 
 # cv2.waitKey(0)
 # cv2.destroyAllWindows()
+
+
+
+
+###########   lbp    #############
+
+
+Image = cv2.imread("Image.jpg",cv2.IMREAD_GRAYSCALE)
+
+Redius = 1
+Points_Number = 8 * Redius
+
+lbp = local_binary_pattern(Image,Redius,Points_Number,method='uniform')
+
+lbp_Histogram,_ = np.histogram(lbp.ravel(),bins = np.arange(0,Points_Number + 3))
+
+
+lbp_Histogram = lbp_Histogram.astype(float)
+lbp_Histogram /=(lbp_Histogram.sum() + 1e-6)
+
+
+
+
+
+
+
+Figer , Axis = plt.subplots(1,2,figsize=(12,6))
+
+Axis[0].imshow(Image,cmap = 'gray')
+Axis[0].set_title("Original Image")
+Axis[0].axis("off")
+
+
+Axis[1].imshow(lbp,cmap='gray')
+Axis[1].set_title("LBP Image")
+Axis[1].axis("off")
+
+
+plt.figure(figsize=(8,6))
+
+plt.bar(np.arange(len(lbp_Histogram)),lbp_Histogram,  color= 'red')
+
+plt.title("Local Binary Patterns")
+plt.xlabel("LBP Prototype #")
+plt.ylabel("% of Pixels")
+
+plt.show()
